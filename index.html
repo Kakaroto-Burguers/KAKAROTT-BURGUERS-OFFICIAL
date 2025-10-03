@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KAKAROTT BURGUERS</title>
+  <link rel="icon" href="img/fondo2.ico" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      background: #fff;
+      color: #222;
+    }
+
+    /* Header */
+    header {
+      background-color: #000;
+      color: #fff;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo-nav {
+      display: flex;
+      align-items: center;
+      gap: 40px; /* espacio entre el nombre y el menú */
+      margin: auto; /* centra todo el bloque */
+    }
+
+    header h1 {
+      color: #ff6600;
+      margin: 0;
+      font-size: 1.6rem;
+      white-space: nowrap;
+      animation: fadeInDown 2s ease-in-out;
+    }
+
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      gap: 40px; /* espacio entre opciones */
+      justify-content: center;
+      align-items: center;
+    }
+
+    nav ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1.1rem;
+      transition: color 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 8px; /* espacio entre emoji y texto */
+    }
+
+    nav ul li a:hover {
+      color: #ff6600;
+    }
+
+    .menu-toggle {
+      font-size: 24px;
+      cursor: pointer;
+      display: none;
+    }
+
+    /* Hero Section */
+    .hero {
+      height: 100vh;
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url("img/fondo2.jpeg") center/cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+      padding: 0 15px;
+      animation: fadeIn 3s ease-in-out;
+    }
+    .hero h1 {
+      font-size: 3rem;
+      color: #ff6600;
+      text-shadow: 3px 3px 8px rgba(0,0,0,0.7);
+      margin-bottom: 20px;
+      animation: zoomIn 2s ease-in-out;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      line-height: 1.5;
+      opacity: 0;
+      animation: fadeInUp 3s ease forwards 1s;
+    }
+
+    footer {
+      text-align: center;
+      background: #000;
+      color: #fff;
+      padding: 15px;
+      font-size: 0.9rem;
+    }
+
+    /* Animaciones */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes zoomIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Ventana de bienvenida ocupa toda la página */
+    .welcome-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 102, 0, 0.92);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+      opacity: 0;
+      animation: showOverlay 1s forwards, hideOverlay 1s forwards 6s;
+      text-align: center;
+      color: white;
+      font-size: 3rem;
+      font-weight: bold;
+      padding: 40px;
+    }
+
+    .welcome-overlay small {
+      display: block;
+      margin-top: 20px;
+      font-size: 1.5rem;
+      color: #ffe6d0;
+    }
+
+    @keyframes showOverlay {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes hideOverlay {
+      from { opacity: 1; }
+      to { opacity: 0; visibility: hidden; }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .menu-toggle { display: block; }
+      nav ul {
+        display: none;
+        flex-direction: column;
+        background: #111;
+        position: absolute;
+        top: 50px;
+        right: 0;
+        width: 200px;
+        padding: 10px;
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      nav ul.active {
+        display: flex;
+        opacity: 1;
+        transform: translateY(0);
+        animation: slideDown 0.4s ease-in-out;
+      }
+      @keyframes slideDown {
+        from { opacity: 0; transform: translateY(-20px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .hero h1 { font-size: 2rem; }
+      .hero p { font-size: 1rem; }
+      .welcome-overlay { font-size: 2rem; padding: 20px; }
+      .logo-nav { flex-direction: column; gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo-nav">
+      <h1>KAKAROTT BURGUERS🍔</h1>
+      <nav>
+        <span class="menu-toggle">☰</span>
+        <ul>
+          <li><a href="index.html">🏠 Inicio</a></li>
+          <li><a href="KAKAROTT BURGUERS .html">🍔 Menú</a></li>
+          <li><a href="Nequi.html">💳 Nequi</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1> KAKAROTT BURGUERS 🍔</h1>
+    <p>Donde cada hamburguesa está hecha con pasión, sabor único y un estilo que te hará volver por más.</p>
+  </section>
+
+  <!-- Ventana de bienvenida -->
+  <div class="welcome-overlay" id="welcomeOverlay">
+      🎉 ¡Bienvenido a <strong>Kakarott Burgers</strong>! 🍔  
+      <small>Disfruta de nuestra experiencia única</small>
+  </div>
+
+  <footer>
+    © 2025 KAKAROTT BURGUERS 🍔 | Derechos de Autor
+  </footer>
+
+  <script>
+    // Toggle menú en móvil
+    const toggle = document.querySelector(".menu-toggle");
+    const menu = document.querySelector("nav ul");
+    toggle.addEventListener("click", () => {
+      menu.classList.toggle("active");
+    });
+
+    // Voz bienvenida
+    window.addEventListener("load", () => {
+      const mensaje = new SpeechSynthesisUtterance("Bienvenido a la página oficial de Kakarott Burgers");
+      mensaje.lang = "es-ES";
+      mensaje.rate = 0.9; 
+      mensaje.pitch = 1.1; 
+      speechSynthesis.speak(mensaje);
+    });
+  </script>
+</body>
+</html>
